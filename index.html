@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vision- 2030</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f6f4;
+      --card: #ffffff;
+      --primary: #0f5132;
+      --primary-dark: #093621;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 6px 20px rgba(15, 81, 50, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Bengali', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+    }
+    .topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.3px; }
+    .brand p { font-size: 0.78rem; opacity: 0.9; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.18s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-light {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 7px 11px;
+      font-size: 0.82rem;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .btn-full { width: 100%; }
+
+    .container {
+      max-width: 780px;
+      margin: 16px auto;
+      padding: 0 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .auth-tab {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f9fafb;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .auth-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .form-group { margin-bottom: 12px; }
+    label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15,81,50,0.12);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .stat .label { font-size: 0.78rem; color: var(--muted); }
+    .stat .value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .stat.green .value { color: var(--success); }
+    .stat.amber .value { color: var(--accent); }
+    .stat.red .value { color: var(--danger); }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-ok { background: var(--success-soft); color: var(--success); }
+    .badge-warn { background: var(--accent-soft); color: var(--accent); }
+    .badge-due { background: var(--danger-soft); color: var(--danger); }
+
+    .due-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #fcfdfd;
+    }
+    .due-item h4 { font-size: 0.95rem; }
+    .due-item p { font-size: 0.8rem; color: var(--muted); }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    th, td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { background: #f3f6f4; color: var(--primary-dark); font-weight: 700; }
+
+    .notice {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-bottom: 12px;
+    }
+    .notice-info { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .notice-err { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .notice-ok { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 30;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 8px;
+    }
+    .nav-btn.active { color: var(--primary); background: #eaf4ee; }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 0.84rem; }
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Vision- 2030</h1>
+        <p id="quotaText">সদস্য: 0/8 • শেয়ার: 0/12 • কিস্তি: ৳3,500/শেয়ার</p>
+      </div>
+      <div id="userControls" class="hidden">
+        <button class="btn btn-light" onclick="logout()">লগআউট</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- AUTH SECTION -->
+    <section id="authSection" class="card">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="auth-tab active" onclick="switchAuthTab('login')">লগইন</button>
+        <button id="tabRegister" class="auth-tab" onclick="switchAuthTab('register')">নতুন অ্যাকাউন্ট</button>
+      </div>
+
+      <div id="authMsg"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>মোবাইল নম্বর</label>
+          <input type="tel" id="loginPhone" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label>পাসওয়ার্ড</label>
+          <input type="password" id="loginPass" placeholder="আপনার পাসওয়ার্ড" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">প্রবেশ করুন</button>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="notice notice-info">
+          সর্বোচ্চ <strong>৮ জন সদস্য</strong> এবং মোট <strong>১২টি শেয়ার</strong> অনুমোদিত।
+        </div>
+        <div class="form-group">
+          <label>পূর্ণ নাম</label>
+          <input type="text" id="regName" placeholder="আপনার নাম লিখুন" required />
+        </div>
+        <div class="form-group">
+          <label>মোবাইল নম্বর</label>
+          <input type="tel" id="regPhone" placeholder="01XXXXXXXXX" required />
+        </div>
+        <div class="form-group">
+          <label>শেয়ার সংখ্যা</label>
+          <input type="number" id="regShares" min="1" max="12" value="1" required />
+        </div>
+        <div class="form-group">
+          <label>নিজের পছন্দমতো পাসওয়ার্ড</label>
+          <input type="password" id="regPass" minlength="4" placeholder="কমপক্ষে ৪ অক্ষর" required />
+        </div>
+        <button type="submit" class="btn btn-accent btn-full">অ্যাকাউন্ট তৈরি করুন</button>
+      </form>
+    </section>
+
+    <!-- APP SECTION -->
+    <section id="appSection" class="hidden">
+      <div id="tab-dashboard" class="tab-panel">
+        <div class="card">
+          <div class="card-title">
+            <span id="welcomeText">স্বাগতম</span>
+            <span id="myShareBadge" class="badge badge-ok">০ শেয়ার</span>
+          </div>
+          <p class="muted">
+            জানুয়ারি ২০২৭ থেকে প্রতি শেয়ারে মাসিক ৩,৫০০ টাকা। ১–১০ তারিখের মধ্যে জমা না দিলে পরের মাস থেকে প্রতি মাসে প্রতি শেয়ারে ১০০ টাকা করে জরিমানা যুক্ত হয়।
+          </p>
+        </div>
+
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card">
+          <div class="card-title">আপনার বকেয়া ও জরিমানার তালিকা</div>
+          <div id="myDuesList"></div>
+        </div>
+      </div>
+
+      <div id="tab-pay" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-title">টাকা জমা ও ট্রানজেকশন আইডি লিপিবদ্ধ করুন</div>
+          <div id="payMsg"></div>
+          <form onsubmit="handlePayment(event)">
+            <div class="form-group">
+              <label>বকেয়া মাস নির্বাচন করুন</label>
+              <select id="payMonth" onchange="updatePayPreview()" required></select>
+            </div>
+            <div class="form-group">
+              <label>জমার মাধ্যম</label>
+              <select id="payMethod">
+                <option value="bKash">bKash</option>
+                <option value="Nagad">Nagad</option>
+                <option value="Rocket">Rocket</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>ট্রানজেকশন আইডি (TrxID)</label>
+              <input type="text" id="payTrx" placeholder="যেমন: 9X7K2L1M" required />
+            </div>
+            <div class="form-group">
+              <label>জমার তারিখ</label>
+              <input type="date" id="payDate" required />
+            </div>
+            <div id="payPreview" class="notice notice-info"></div>
+            <button type="submit" class="btn btn-primary btn-full">জমা নিশ্চিত করুন</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="tab-history" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>সকল লেনদেনের হিসাব</span>
+            <button class="btn btn-outline btn-sm" onclick="exportJSON()">ব্যাকআপ (JSON)</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>সদস্য</th>
+                  <th>মাস</th>
+                  <th>শেয়ার</th>
+                  <th>কিস্তি</th>
+                  <th>জরিমানা</th>
+                  <th>মোট</th>
+                  <th>TrxID</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-members" class="tab-panel hidden">
+        <div class="card">
+          <div class="card-title">সদস্য তালিকা (৮ জন সীমা)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>নাম</th>
+                  <th>মোবাইল</th>
+                  <th>শেয়ার</th>
+                  <th>মোট জমা</th>
+                  <th>বকেয়া+জরিমানা</th>
+                </tr>
+              </thead>
+              <tbody id="membersBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav id="bottomNav" class="bottom-nav hidden">
+    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">ড্যাশবোর্ড</button>
+    <button class="nav-btn" data-tab="pay" onclick="switchTab('pay')">জমা দিন</button>
+    <button class="nav-btn" data-tab="history" onclick="switchTab('history')">হিসাব</button>
+    <button class="nav-btn" data-tab="members" onclick="switchTab('members')">সদস্য</button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'vision_2030_state_v1';
+    const MAX_MEMBERS = 8;
+    const MAX_SHARES = 12;
+    const INSTALLMENT_PER_SHARE = 3500;
+    const FINE_PER_SHARE_PER_MONTH = 100;
+    const START_YEAR = 2027;
+    const START_MONTH = 1; // January 2027
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try { return JSON.parse(raw); } catch (e) {}
+      }
+      return { members: [], payments: [], currentUserPhone: null };
+    }
+
+    function saveState(state) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    async function hashPass(text) {
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest('SHA-256', enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function formatBDT(n) {
+      return '৳' + Number(n || 0).toLocaleString('en-BD');
+    }
+
+    function getActiveMonths() {
+      const now = new Date();
+      const months = [];
+      let y = START_YEAR, m = START_MONTH;
+      const curIdx = now.getFullYear() * 12 + (now.getMonth() + 1);
+      const startIdx = y * 12 + m;
+      const targetIdx = Math.max(startIdx, curIdx);
+      for (let idx = startIdx; idx <= targetIdx; idx++) {
+        const year = Math.floor((idx - 1) / 12);
+        const month = ((idx - 1) % 12) + 1;
+        months.push(`${year}-${String(month).padStart(2, '0')}`);
+      }
+      return months;
+    }
+
+    function calcFineMonths(monthKey, payDateStr) {
+      const [y, m] = monthKey.split('-').map(Number);
+      const refDate = payDateStr ? new Date(payDateStr + 'T00:00:00') : new Date();
+      const dueEndIdx = y * 12 + m; // grace period ends 10th of that month
+      const refIdx = refDate.getFullYear() * 12 + (refDate.getMonth() + 1);
+      if (refIdx <= dueEndIdx) return 0;
+      let delayed = refIdx - dueEndIdx;
+      if (refDate.getDate() <= 10) delayed = Math.max(0, delayed - 1);
+      return delayed;
+    }
+
+    function switchAuthTab(tab) {
+      document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', tab === 'register');
+      document.getElementById('loginForm').classList.toggle('hidden', tab !== 'login');
+      document.getElementById('registerForm').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('authMsg').innerHTML = '';
+    }
+
+    function updateQuotaHeader(state) {
+      const totalShares = state.members.reduce((s, m) => s + Number(m.shares), 0);
+      document.getElementById('quotaText').textContent =
+        `সদস্য: ${state.members.length}/${MAX_MEMBERS} • শেয়ার: ${totalShares}/${MAX_SHARES} • কিস্তি: ৳3,500/শেয়ার`;
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const state = loadState();
+      const msgEl = document.getElementById('authMsg');
+
+      if (state.members.length >= MAX_MEMBERS) {
+        msgEl.innerHTML = `<div class="notice notice-err">ইতোমধ্যে ৮ জন সদস্য পূর্ণ হয়ে গেছে। নতুন অ্যাকাউন্ট খোলা যাবে না।</div>`;
+        return;
+      }
+
+      const name = document.getElementById('regName').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const shares = Number(document.getElementById('regShares').value);
+      const pass = document.getElementById('regPass').value;
+
+      const usedShares = state.members.reduce((s, m) => s + Number(m.shares), 0);
+      if (shares < 1 || usedShares + shares > MAX_SHARES) {
+        msgEl.innerHTML = `<div class="notice notice-err">অবশিষ্ট শেয়ার আছে মাত্র ${MAX_SHARES - usedShares}টি।</div>`;
+        return;
+      }
+      if (state.members.some(m => m.phone === phone)) {
+        msgEl.innerHTML = `<div class="notice notice-err">এই মোবাইল নম্বর দিয়ে আগেই অ্যাকাউন্ট খোলা হয়েছে।</div>`;
+        return;
+      }
+
+      const passHash = await hashPass(pass);
+      state.members.push({ name, phone, shares, passHash });
+      state.currentUserPhone = phone;
+      saveState(state);
+      render();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const state = loadState();
+      const msgEl = document.getElementById('authMsg');
+      const phone = document.getElementById('loginPhone').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const passHash = await hashPass(pass);
+
+      const user = state.members.find(m => m.phone === phone && m.passHash === passHash);
+      if (!user) {
+        msgEl.innerHTML = `<div class="notice notice-err">মোবাইল নম্বর বা পাসওয়ার্ড সঠিক নয়।</div>`;
+        return;
+      }
+      state.currentUserPhone = user.phone;
+      saveState(state);
+      render();
+    }
+
+    function logout() {
+      const state = loadState();
+      state.currentUserPhone = null;
+      saveState(state);
+      render();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      if (tab === 'pay') populatePayForm();
+    }
+
+    function getMemberDueSummary(member, payments) {
+      const months = getActiveMonths();
+      const paidMonths = new Set(
+        payments.filter(p => p.phone === member.phone).map(p => p.month)
+      );
+      let unpaidItems = [];
+      let totalDue = 0, totalFine = 0;
+
+      for (const mKey of months) {
+        if (!paidMonths.has(mKey)) {
+          const fineMonths = calcFineMonths(mKey);
+          const base = member.shares * INSTALLMENT_PER_SHARE;
+          const fine = fineMonths * member.shares * FINE_PER_SHARE_PER_MONTH;
+          totalDue += base;
+          totalFine += fine;
+          unpaidItems.push({ month: mKey, base, fine, fineMonths, total: base + fine });
+        }
+      }
+
+      const paidTotal = payments
+        .filter(p => p.phone === member.phone)
+        .reduce((s, p) => s + Number(p.total), 0);
+
+      return { unpaidItems, totalDue, totalFine, paidTotal };
+    }
+
+    function populatePayForm() {
+      const state = loadState();
+      const user = state.members.find(m => m.phone === state.currentUserPhone);
+      if (!user) return;
+      const { unpaidItems } = getMemberDueSummary(user, state.payments);
+      const sel = document.getElementById('payMonth');
+      const dateInput = document.getElementById('payDate');
+      if (!dateInput.value) dateInput.value = new Date().toISOString().slice(0, 10);
+
+      if (unpaidItems.length === 0) {
+        sel.innerHTML = `<option value="">কোনো বকেয়া মাস নেই</option>`;
+      } else {
+        sel.innerHTML = unpaidItems.map(item =>
+          `<option value="${item.month}">${item.month} — মোট ${formatBDT(item.total)} (জরিমানা ${formatBDT(item.fine)})</option>`
+        ).join('');
+      }
+      updatePayPreview();
+    }
+
+    function updatePayPreview() {
+      const state = loadState();
+      const user = state.members.find(m => m.phone === state.currentUserPhone);
+      const month = document.getElementById('payMonth').value;
+      const payDate = document.getElementById('payDate').value;
+      const preview = document.getElementById('payPreview');
+      if (!user || !month) {
+        preview.textContent = 'বর্তমানে জমা দেওয়ার মতো কোনো বকেয়া কিস্তি নেই।';
+        return;
+      }
+      const base = user.shares * INSTALLMENT_PER_SHARE;
+      const fineMonths = calcFineMonths(month, payDate);
+      const fine = fineMonths * user.shares * FINE_PER_SHARE_PER_MONTH;
+      preview.innerHTML = `মূল কিস্তি: <strong>${formatBDT(base)}</strong> • বিলম্ব জরিমানা (${fineMonths} মাস): <strong>${formatBDT(fine)}</strong> • মোট প্রদেয়: <strong>${formatBDT(base + fine)}</strong>`;
+    }
+
+    function handlePayment(e) {
+      e.preventDefault();
+      const state = loadState();
+      const user = state.members.find(m => m.phone === state.currentUserPhone);
+      const msgEl = document.getElementById('payMsg');
+      const month = document.getElementById('payMonth').value;
+      const method = document.getElementById('payMethod').value;
+      const trxId = document.getElementById('payTrx').value.trim();
+      const payDate = document.getElementById('payDate').value;
+
+      if (!user || !month) return;
+      if (state.payments.some(p => p.trxId.toLowerCase() === trxId.toLowerCase())) {
+        msgEl.innerHTML = `<div class="notice notice-err">এই ট্রানজেকশন আইডি আগেই ব্যবহার করা হয়েছে।</div>`;
+        return;
+      }
+
+      const base = user.shares * INSTALLMENT_PER_SHARE;
+      const fineMonths = calcFineMonths(month, payDate);
+      const fine = fineMonths * user.shares * FINE_PER_SHARE_PER_MONTH;
+
+      state.payments.push({
+        phone: user.phone,
+        name: user.name,
+        shares: user.shares,
+        month,
+        method,
+        trxId,
+        payDate,
+        base,
+        fine,
+        total: base + fine
+      });
+      saveState(state);
+      document.getElementById('payTrx').value = '';
+      msgEl.innerHTML = `<div class="notice notice-ok">${month} মাসের জমা সফলভাবে লিপিবদ্ধ হয়েছে।</div>`;
+      populatePayForm();
+      render();
+    }
+
+    function exportJSON() {
+      const state = loadState();
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'vision-2030-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function render() {
+      const state = loadState();
+      updateQuotaHeader(state);
+
+      const user = state.members.find(m => m.phone === state.currentUserPhone);
+      const isLoggedIn = Boolean(user);
+
+      document.getElementById('authSection').classList.toggle('hidden', isLoggedIn);
+      document.getElementById('appSection').classList.toggle('hidden', !isLoggedIn);
+      document.getElementById('bottomNav').classList.toggle('hidden', !isLoggedIn);
+      document.getElementById('userControls').classList.toggle('hidden', !isLoggedIn);
+
+      if (!isLoggedIn) return;
+
+      document.getElementById('welcomeText').textContent = `স্বাগতম, ${user.name}`;
+      document.getElementById('myShareBadge').textContent = `${user.shares} শেয়ার`;
+
+      const totalCollected = state.payments.reduce((s, p) => s + Number(p.total), 0);
+      const totalFineCollected = state.payments.reduce((s, p) => s + Number(p.fine), 0);
+
+      let allDue = 0, allFineDue = 0;
+      for (const m of state.members) {
+        const sum = getMemberDueSummary(m, state.payments);
+        allDue += sum.totalDue;
+        allFineDue += sum.totalFine;
+      }
+
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat green"><div class="label">মোট জমা (ফান্ড)</div><div class="value">${formatBDT(totalCollected)}</div></div>
+        <div class="stat amber"><div class="label">আদায়কৃত জরিমানা</div><div class="value">${formatBDT(totalFineCollected)}</div></div>
+        <div class="stat red"><div class="label">মোট বকেয়া কিস্তি</div><div class="value">${formatBDT(allDue)}</div></div>
+        <div class="stat red"><div class="label">চলমান বকেয়া জরিমানা</div><div class="value">${formatBDT(allFineDue)}</div></div>
+      `;
+
+      const mySum = getMemberDueSummary(user, state.payments);
+      document.getElementById('myDuesList').innerHTML = mySum.unpaidItems.length === 0
+        ? `<div class="notice notice-ok">আপনার কোনো বকেয়া কিস্তি নেই।</div>`
+        : mySum.unpaidItems.map(item => `
+          <div class="due-item">
+            <div>
+              <h4>মাস: ${item.month}</h4>
+              <p>কিস্তি: ${formatBDT(item.base)} • জরিমানা (${item.fineMonths} মাস): ${formatBDT(item.fine)}</p>
+            </div>
+            <span class="badge badge-due">${formatBDT(item.total)}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('historyBody').innerHTML = state.payments.length === 0
+        ? `<tr><td colspan="7" class="muted">এখনও কোনো লেনদেন যুক্ত হয়নি।</td></tr>`
+        : state.payments.slice().reverse().map(p => `
+          <tr>
+            <td>${p.name}</td>
+            <td>${p.month}</td>
+            <td>${p.shares}</td>
+            <td>${formatBDT(p.base)}</td>
+            <td>${formatBDT(p.fine)}</td>
+            <td><strong>${formatBDT(p.total)}</strong></td>
+            <td>${p.trxId}</td>
+          </tr>
+        `).join('');
+
+      document.getElementById('membersBody').innerHTML = state.members.map(m => {
+        const s = getMemberDueSummary(m, state.payments);
+        return `
+          <tr>
+            <td>${m.name}</td>
+            <td>${m.phone}</td>
+            <td>${m.shares}</td>
+            <td>${formatBDT(s.paidTotal)}</td>
+            <td>${formatBDT(s.totalDue + s.totalFine)}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    render();
+  </script>
+</body>
+</html>
